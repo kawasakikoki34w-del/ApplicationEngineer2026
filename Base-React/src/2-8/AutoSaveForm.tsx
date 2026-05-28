@@ -1,4 +1,4 @@
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 function SaveIndicator(props: {saved: boolean}) {
   const { saved } = props;
@@ -33,14 +33,14 @@ export function AutoSaveForm() {
 
   const [saved, updateSaved] = useState(false);
 
-  const timeoutIdList: number[] = [];
+  const timeoutIdListRef = useRef<number[]>([]);
 
   useEffect(() => {
     const timeoutId = setTimeout(() => {
       localStorage.setItem(STORAGE_KEY, content);
       updateSaved(true);
     }, 1000);
-    timeoutIdList.splice(0);
+    timeoutIdListRef.current = [timeoutId];
     updateSaved(false);
 
     return () => {

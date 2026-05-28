@@ -13,6 +13,7 @@ import { ManageFocusPage } from "./2-8/ManageFocusPage";
 import { CustomHookPage } from "./2-8/CustomHookPage";
 import { GitHubAPIClientPage } from "./2-10/GitHubAPIClientPage";
 import { ConfigureRouterPage } from "./2-13/ConfigureRouterPage";
+import type { CSSProperties } from "react";
 
 const router = createBrowserRouter([
   {
@@ -62,14 +63,38 @@ function Layout() {
 
 function HomePage() {
   return (
-    <div>
+    <div style={layout}>
       {numberList.map((n) => (
-        <div>
-          <Link to={`exercise${n}`}>{n}</Link>
-        </div>
+        <Link to={`exercise${n}`} style={link}>
+          <div style={linkTextWrapper}>
+            {n}
+          </div>
+        </Link>
       ))}
     </div>
   );
 }
+
+const layout: CSSProperties = {
+  display: "grid",
+  gridTemplateColumns: "1fr 1fr 1fr 1fr",
+  gap: "20px",
+  margin: "20px",
+};
+
+const link: CSSProperties = {
+  textDecoration: "none",
+  display: "inline-block",
+  color: "inherit",
+};
+
+const linkTextWrapper: CSSProperties = {
+  aspectRatio: "5/1",
+  border: "2px solid grey",
+  borderRadius: "10000px",
+  display: "flex",
+  justifyContent: "center",
+  alignItems: "center",
+};
 
 export default App

@@ -1,3 +1,9 @@
+import { AutoSaveForm } from "./AutoSaveForm";
+
 export function AutoSaveFormPage() {
-  return <p>AutoSaveFormPage</p>;
+  return (
+    <div>
+      <AutoSaveForm />
+    </div>
+  );
 }

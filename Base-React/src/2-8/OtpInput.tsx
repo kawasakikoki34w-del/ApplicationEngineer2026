@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from "react";
+import { type CSSProperties } from "react";
 
 function DigitInput() {
   return <input type="text" maxLength={1} style={digitInput}/>;

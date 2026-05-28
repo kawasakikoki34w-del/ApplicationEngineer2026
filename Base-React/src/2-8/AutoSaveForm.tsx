@@ -23,7 +23,7 @@ const indicatorTextBase: CSSProperties = {
 export function AutoSaveForm() {
   const STORAGE_KEY = "form-content";
 
-  const [content, updateContent] = useState<string>(() => {
+  const [content, setContent] = useState<string>(() => {
     const initialContent = localStorage.getItem(STORAGE_KEY);
     if (initialContent !== null) {
       return initialContent;
@@ -31,17 +31,17 @@ export function AutoSaveForm() {
     return "";
   });
 
-  const [saved, updateSaved] = useState(false);
+  const [saved, setSaved] = useState(false);
 
   const timeoutIdListRef = useRef<number[]>([]);
 
   useEffect(() => {
     const timeoutId = setTimeout(() => {
       localStorage.setItem(STORAGE_KEY, content);
-      updateSaved(true);
+      setSaved(true);
     }, 1000);
     timeoutIdListRef.current = [timeoutId];
-    updateSaved(false);
+    setSaved(false);
 
     return () => {
       clearTimeout(timeoutId);
@@ -51,7 +51,7 @@ export function AutoSaveForm() {
   function onChange(event: React.ChangeEvent<HTMLInputElement>) {
     event.preventDefault();
     const inputContent = event.target.value;
-    updateContent(inputContent);
+    setContent(inputContent);
   }
 
   return (

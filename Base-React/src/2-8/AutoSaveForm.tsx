@@ -33,14 +33,18 @@ export function AutoSaveForm() {
 
   const [saved, setSaved] = useState(false);
 
-  const timeoutIdListRef = useRef<number[]>([]);
+  const timeoutIdRef = useRef<number>(null);
 
   useEffect(() => {
     const timeoutId = setTimeout(() => {
       localStorage.setItem(STORAGE_KEY, content);
       setSaved(true);
     }, 1000);
-    timeoutIdListRef.current = [timeoutId];
+    const previousTimeoutId = timeoutIdRef.current;
+    if (previousTimeoutId !== null) {
+      clearTimeout(previousTimeoutId);
+    }
+    timeoutIdRef.current = timeoutId;
     setSaved(false);
 
     return () => {

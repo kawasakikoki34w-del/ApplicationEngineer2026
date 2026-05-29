@@ -2,11 +2,18 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 
 function DigitInput(props: {disabled: boolean, ref: React.Ref<HTMLInputElement>, onInput: () => void, onDelete: () => void}) {
   const { disabled, ref, onInput, onDelete } = props;
+
+  const [value, setValue] = useState<string>("");
+
   const onKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
     if (event.key === "Backspace") {
       onDelete();
     }
   };
+
+  const onChange = () => {
+
+  }
 
   return <input
     type="text"
@@ -16,6 +23,7 @@ function DigitInput(props: {disabled: boolean, ref: React.Ref<HTMLInputElement>,
     ref={ref}
     onChange={onInput}
     onKeyDown={onKeyDown}
+    defaultValue={value}
   />;
 }
 
@@ -37,6 +45,11 @@ const digitConnector: CSSProperties = {
   margin: "10px",
 }
 
+const INTEGER_DIGITS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"]
+
+function isValidInput(value: string) {
+  return value in INTEGER_DIGITS;
+}
 
 interface Props {
   lengths: number[];
@@ -62,22 +75,33 @@ export function OtpInput(props: Props) {
   const totalLength = lengths.reduce((l1, l2) => l1 + l2, 0);
 
   function onInput(index: number): () => void {
-    if (index + 1 >= totalLength) {
-      return () => {
+    return (
+      index + 1 >= totalLength
+      ? () => {
+        if (!digitsRef.current[index]) return;
+        if (!digitsRef.current[index].value) return;
+        if (!isValidInput(digitsRef.current[index].value)) {
+          digitsRef.current[index].value = "";
+          return;
+        }
         const inputValues: number[] = (
           digitsRef.current
           .filter(value => value !== null)
           .map(element => parseInt(element.value))
         );
         setDisabled(true);
-        return onComplete(inputValues);
+        onComplete(inputValues);
       }
-    }
-    return () => {
-      if (digitsRef.current[index]?.value) {
+      : () => {
+        if (!digitsRef.current[index]) return;
+        if (!digitsRef.current[index].value) return;
+        if (!isValidInput(digitsRef.current[index].value)) {
+          digitsRef.current[index].value = "";
+          return;
+        }
         setFocusIndex(value => value + 1);
       }
-    };
+    );
   }
 
   function onDelete(index: number) {

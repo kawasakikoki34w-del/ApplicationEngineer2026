@@ -1,0 +1,27 @@
+name: Close inactive PRs
+
+on:
+  schedule:
+    - cron: "30 1 * * *"   # 毎日 01:30 UTC（=10:30 JST）に実行
+  workflow_dispatch:        # 手動実行も可能にする
+
+jobs:
+  close-inactive-prs:
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+    steps:
+      - uses: actions/stale@v10
+        with:
+          # --- PR の設定 ---
+          days-before-pr-stale: 21          # 最後の動きから21日(3週間)でstale扱い
+          days-before-pr-close: 0           # stale扱いになったら即close
+          stale-pr-label: "inactive"        # 内部処理用に付くラベル
+          stale-pr-message: ""              # stale時の警告コメントは出さない
+          close-pr-message: "このPRは3週間新しい動きがなかったため、自動的にクローズしました。再開する場合は再度オープンしてください。"
+
+          # --- Issue は対象外にする ---
+          days-before-issue-stale: -1
+          days-before-issue-close: -1
+
+          repo-token: ${{ secrets.GITHUB_TOKEN }}

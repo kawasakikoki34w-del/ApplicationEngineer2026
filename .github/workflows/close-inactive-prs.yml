@@ -9,19 +9,16 @@ jobs:
   close-inactive-prs:
     runs-on: ubuntu-latest
     permissions:
+      issues: write          # stale action が Issues API を使うため必須
       pull-requests: write
     steps:
       - uses: actions/stale@v10
         with:
-          # --- PR の設定 ---
-          days-before-pr-stale: 21          # 最後の動きから21日(3週間)でstale扱い
-          days-before-pr-close: 0           # stale扱いになったら即close
-          stale-pr-label: "inactive"        # 内部処理用に付くラベル
-          stale-pr-message: ""              # stale時の警告コメントは出さない
+          days-before-pr-stale: 21
+          days-before-pr-close: 0
+          stale-pr-label: "inactive"
+          stale-pr-message: ""
           close-pr-message: "このPRは3週間新しい動きがなかったため、自動的にクローズしました。再開する場合は再度オープンしてください。"
-
-          # --- Issue は対象外にする ---
           days-before-issue-stale: -1
           days-before-issue-close: -1
-
           repo-token: ${{ secrets.GITHUB_TOKEN }}

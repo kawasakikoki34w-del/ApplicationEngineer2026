@@ -8,9 +8,19 @@ export interface Repository {
 }
 
 export async function fetchTrendingRepositories(language: string, perPage: number = 30): Promise<Repository[]> {
+  const token = import.meta.env.VITE_GITHUB_TOKEN;
+
+  if (!token) {
+  throw new Error("環境変数 VITE_GITHUB_TOKEN が設定されていません。");
+  }
+
   const response = await axios.get(
     "https://api.github.com/search/repositories",
     {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "X-GitHub-Api-Version": "2026-03-10",
+      },
       params: {
         q: `language:${language}`,
         sort: 'stars',

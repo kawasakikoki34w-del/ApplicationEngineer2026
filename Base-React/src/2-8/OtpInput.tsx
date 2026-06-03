@@ -3,17 +3,11 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 function DigitInput(props: {disabled: boolean, ref: React.Ref<HTMLInputElement>, onInput: () => void, onDelete: () => void}) {
   const { disabled, ref, onInput, onDelete } = props;
 
-  const [value, setValue] = useState<string>("");
-
   const onKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
     if (event.key === "Backspace") {
       onDelete();
     }
   };
-
-  const onChange = () => {
-
-  }
 
   return <input
     type="text"
@@ -23,7 +17,6 @@ function DigitInput(props: {disabled: boolean, ref: React.Ref<HTMLInputElement>,
     ref={ref}
     onChange={onInput}
     onKeyDown={onKeyDown}
-    defaultValue={value}
   />;
 }
 

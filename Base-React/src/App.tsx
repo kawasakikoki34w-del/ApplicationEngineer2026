@@ -11,10 +11,10 @@ import { ContactFormPage } from "./2-6/ContactFormPage";
 import { AutoSaveFormPage } from "./2-8/AutoSaveFormPage";
 import { ManageFocusPage } from "./2-8/ManageFocusPage";
 import { CustomHookPage } from "./2-8/CustomHookPage";
-import { GitHubAPIClientPage } from "./2-10/GitHubAPIClientPage";
-import { ConfigureRouterPage } from "./2-13/ConfigureRouterPage";
+import { GitHubAPIClientPage } from "./2-10and13/GitHubAPIClientPage";
+import { ConfigureRouterPage } from "./2-10and13/ConfigureRouterPage";
 import type { CSSProperties } from "react";
-import { RepositoryDetailPage } from "./2-13/RepositoryDetailPage";
+import { RepositoryDetailPage } from "./2-10and13/RepositoryDetailPage";
 
 const router = createBrowserRouter([
   {

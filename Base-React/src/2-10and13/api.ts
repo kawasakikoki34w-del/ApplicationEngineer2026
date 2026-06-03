@@ -1,5 +1,15 @@
 import axios from "axios";
 
+function getToken(): string {
+  const token = import.meta.env.VITE_GITHUB_TOKEN;
+
+  if (!token) {
+  throw new Error("環境変数 VITE_GITHUB_TOKEN が設定されていません。");
+  }
+  
+  return token;
+}
+
 export interface Repository {
   name: string;
   description: string;
@@ -9,11 +19,7 @@ export interface Repository {
 }
 
 export async function fetchTrendingRepositories(language: string, perPage: number = 30): Promise<Repository[]> {
-  const token = import.meta.env.VITE_GITHUB_TOKEN;
-
-  if (!token) {
-  throw new Error("環境変数 VITE_GITHUB_TOKEN が設定されていません。");
-  }
+  const token = getToken();
 
   const response = await axios.get(
     "https://api.github.com/search/repositories",
@@ -59,3 +65,28 @@ export async function fetchTrendingRepositories(language: string, perPage: numbe
 //     },
 //   ];
 // }
+
+export async function fetchRepositoryDetail(owner: string, name: string): Promise<Repository> {
+  const token = getToken();
+
+  const response = await axios.get(
+    `https://api.github.com/repos/${owner}/${name}`,
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "X-GitHub-Api-Version": "2026-03-10",
+      },
+
+    }
+  );
+
+  const item = response.data;
+
+  return {
+    name: item.name,
+    description: item.description,
+    language: item.language,
+    stars: item.stargazers_count,
+    owner: item.owner.login,
+  };
+}

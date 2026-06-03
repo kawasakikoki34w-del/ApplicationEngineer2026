@@ -14,6 +14,7 @@ import { CustomHookPage } from "./2-8/CustomHookPage";
 import { GitHubAPIClientPage } from "./2-10/GitHubAPIClientPage";
 import { ConfigureRouterPage } from "./2-13/ConfigureRouterPage";
 import type { CSSProperties } from "react";
+import { RepositoryDetailPage } from "./2-13/RepositoryDetailPage";
 
 const router = createBrowserRouter([
   {
@@ -29,6 +30,7 @@ const router = createBrowserRouter([
       { path: "exercise2-8-3", element: <CustomHookPage /> },
       { path: "exercise2-10", element: <GitHubAPIClientPage /> },
       { path: "exercise2-13", element: <ConfigureRouterPage /> },
+      { path: "repositories/:owner/:name", element: <RepositoryDetailPage /> }
     ],
   }
 ]);

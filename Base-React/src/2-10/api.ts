@@ -5,6 +5,7 @@ export interface Repository {
   description: string;
   language: string;
   stars: number;
+  owner: string;
 }
 
 export async function fetchTrendingRepositories(language: string, perPage: number = 30): Promise<Repository[]> {
@@ -35,6 +36,7 @@ export async function fetchTrendingRepositories(language: string, perPage: numbe
     description: item.description,
     language: item.language,
     stars: item.stargazers_count,
+    owner: item.owner.login,
   }));
 }
 

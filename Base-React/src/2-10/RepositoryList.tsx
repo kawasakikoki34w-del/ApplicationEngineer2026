@@ -1,5 +1,6 @@
-import { cache, Suspense, use, useEffect, useMemo, type CSSProperties } from "react";
+import { cache, Suspense, use, useMemo, type CSSProperties } from "react";
 import { fetchTrendingRepositories, type Repository } from "./api";
+import { Link } from "react-router-dom";
 
 function RepositoryCard(props: {repository: Repository}) {
   const { repository } = props;
@@ -30,15 +31,22 @@ const badge: CSSProperties = {
   color: "black",
   backgroundColor: "lightgrey",
   borderRadius: "10000px",
-}
+};
 
 function RepositoryListComponent(props: {repositoriesPromise: Promise<Repository[]>}) {
   const { repositoriesPromise } = props;
   const repositories = use(repositoriesPromise);
   return repositories.map((item) => (
-    <RepositoryCard repository={item} />
+    <Link to={`/repositories/${item.owner}/${item.name}`} style={noDecoration}>
+      <RepositoryCard repository={item} />
+    </Link>
   ));
 }
+
+const noDecoration: CSSProperties = {
+  color: "inherit",
+  textDecoration: "none",
+};
 
 const loadRepositories = cache(async (language: string) => await fetchTrendingRepositories(language));
 

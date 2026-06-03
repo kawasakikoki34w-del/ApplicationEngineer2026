@@ -1,3 +1,4 @@
+import { fetchTrendingRepositories } from "./api";
+
 export function GitHubAPIClientPage() {
-  return <p>GitHubAPIClientPage</p>;
 }

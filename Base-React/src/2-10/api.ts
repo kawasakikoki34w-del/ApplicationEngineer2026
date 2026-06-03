@@ -7,23 +7,43 @@ export interface Repository {
   stars: number;
 }
 
-export async function fetchTrendingRepositories(language: string, perPage: number = 30): Promise<Repository> {
-  const response = await axios.get(
-    "https://api.github.com/search/repositories",
-    {
-      params: {
-        q: `language:${language}`,
-        sort: 'stars',
-        per_page: perPage,
-      },
-      timeout: 5000,
-    },
-  );
+// export async function fetchTrendingRepositories(language: string, perPage: number = 30): Promise<Repository[]> {
+//   const response = await axios.get(
+//     "https://api.github.com/search/repositories",
+//     {
+//       params: {
+//         q: `language:${language}`,
+//         sort: 'stars',
+//         per_page: perPage,
+//       },
+//       timeout: 5000,
+//     },
+//   );
 
-  return response.data.items.map((item: any) => ({
-    name: item.name,
-    description: item.description,
-    language: item.language,
-    stars: item.stargazers_count,
-  }));
+//   return response.data.items.map((item: any) => ({
+//     name: item.name,
+//     description: item.description,
+//     language: item.language,
+//     stars: item.stargazers_count,
+//   }));
+// }
+
+// Mock
+export async function fetchTrendingRepositories(language: string, perPage: number = 30): Promise<Repository[]> {
+  await new Promise(resolve => setTimeout(resolve, 10));
+
+  return [
+    {
+      name: "repo1",
+      description: "mock repository 1",
+      language: language,
+      stars: 100000,
+    },
+    {
+      name: "repo2",
+      description: "mock repository 2",
+      language: language,
+      stars: 1,
+    },
+  ];
 }

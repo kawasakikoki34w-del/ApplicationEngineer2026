@@ -1,4 +1,4 @@
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useEffect, type CSSProperties } from "react";
 import { useTabs } from "./useTabs";
 
 function Page(props: {index: number}) {

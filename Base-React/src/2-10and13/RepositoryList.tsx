@@ -1,37 +1,22 @@
 import { cache, Suspense, use, useMemo, type CSSProperties } from "react";
 import { fetchTrendingRepositories, type Repository } from "./api";
 import { Link } from "react-router-dom";
+import { badgeCSS, cardCSS } from "./commonCSS";
 
 function RepositoryCard(props: {repository: Repository}) {
   const { repository } = props;
 
   return (
-    <div style={card}>
+    <div style={cardCSS}>
       <h3>{repository.name}</h3>
       <div>
-        <span style={badge}>{repository.language}</span>
-        <span style={badge}>{repository.stars} stars</span>
+        <span style={badgeCSS}>{repository.language}</span>
+        <span style={badgeCSS}>{repository.stars} stars</span>
       </div>
       <p>{repository.description}</p>
     </div>
   );
 }
-
-const card: CSSProperties = {
-  padding: "20px",
-  margin: "20px",
-  borderRadius: "10px",
-  border: "1px solid grey",
-};
-
-const badge: CSSProperties = {
-  display: "inline-block",
-  margin: "10px",
-  padding: "5px 15px",
-  color: "black",
-  backgroundColor: "lightgrey",
-  borderRadius: "10000px",
-};
 
 function RepositoryListComponent(props: {repositoriesPromise: Promise<Repository[]>}) {
   const { repositoriesPromise } = props;

@@ -26,10 +26,15 @@ export function GitHubAPIClientPage() {
       <div>
         {
           selectedLanguage === undefined
-          ? <p>Select a language</p>
-          : <RepositoryList language={selectedLanguage} />
+          ? <p>言語を選択してください</p>
+          : <p>{selectedLanguage}を選択中</p>
         }
       </div>
+      {
+        selectedLanguage === undefined
+        ? <p>言語が選択されていません</p>
+        : <RepositoryList language={selectedLanguage} />
+      }
     </div>
   )
 }

@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 
 export const cardCSS: CSSProperties = {
   padding: "20px",
-  margin: "20px",
+  margin: "10px",
   borderRadius: "10px",
   border: "1px solid grey",
 };

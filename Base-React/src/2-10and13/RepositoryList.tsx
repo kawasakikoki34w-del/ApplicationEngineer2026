@@ -21,16 +21,23 @@ function RepositoryCard(props: {repository: Repository}) {
 function RepositoryListComponent(props: {repositoriesPromise: Promise<Repository[]>}) {
   const { repositoriesPromise } = props;
   const repositories = use(repositoriesPromise);
-  return repositories.map((item) => (
-    <Link to={`/repositories/${item.owner}/${item.name}`} style={noDecoration}>
-      <RepositoryCard repository={item} />
-    </Link>
-  ));
+  return <div style={layout}>
+    {repositories.map((item) => (
+      <Link to={`/repositories/${item.owner}/${item.name}`} style={noDecoration}>
+        <RepositoryCard repository={item} />
+      </Link>
+    ))}
+  </div>;
 }
 
 const noDecoration: CSSProperties = {
   color: "inherit",
   textDecoration: "none",
+};
+
+const layout: CSSProperties = {
+  display: "grid",
+  gridTemplateColumns: "1fr 1fr 1fr",
 };
 
 const loadRepositories = cache(async (language: string) => await fetchTrendingRepositories(language));

@@ -1,7 +1,11 @@
-from django.urls import path
+from django.urls import path, include
+from rest_framework.routers import SimpleRouter
 
 from . import views
 
+router = SimpleRouter()
+router.register("todos", views.TodoViewSet, basename="todo")
+
 urlpatterns = [
-    path("todos/", views.TodoListView.as_view()),
+    path("", include(router.urls)),
 ]

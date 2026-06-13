@@ -1,48 +1,7 @@
-
-type ContactFormData = {
-    name: string;
-    email: string;
-    message: string;
-}
-type ContactFormProps = {
-    formState: ContactFormData;
-    onChange: (formState: ContactFormData) => void;
-    onSubmit: () => void;
-}
-function ContactForm(props: ContactFormProps) {
-    const Submitlimit = !props.formState.name || !props.formState.email || !props.formState.message;
-    return (
-        <form>
-            <div>
-                <label style={{ display: 'block', marginBottom: 4 }}>名前</label>
-                <input
-                    type="text"
-                    value={props.formState.name}
-                    onChange={(e) => props.onChange({ ...props.formState, name: e.target.value })}
-                />
-            </div>
-            <div>
-                <label style={{ display: 'block', marginBottom: 4 }}>メールアドレス</label>
-                <input
-                    type="email"
-                    value={props.formState.email}
-                    onChange={(e) => props.onChange({ ...props.formState, email: e.target.value })}
-                />
-            </div>
-            <div>
-                <label style={{ display: 'block', marginBottom: 4 }}>メッセージ</label>
-                <textarea
-                    value={props.formState.message}
-                    onChange={(e) => props.onChange({ ...props.formState, message: e.target.value })}
-                />
-            </div>
-            <button type="button" onClick={props.onSubmit} disabled={Submitlimit}>
-                送信
-            </button>
-        </form>
-    );
-}
-function FormApp() {
+import { useState } from 'react';
+import type { ContactFormData } from './types';
+import { ContactForm } from './ContactForm';
+export default function FormApp() {
     const [formState, setFormState] = useState<ContactFormData>({
         name: "",
         email: "",
@@ -61,21 +20,15 @@ function FormApp() {
         });
     }
     return (
-        <div>
-            <h1>問い合わせフォーム</h1>
-            <ContactForm
-                formState={formState}
-                onChange={handleChange}
-                onSubmit={handleSubmit}
-            />
-        </div>
-    );
-}
-export default function App() {
-    return (
-        <div>
-            <TodoApp />
-            <FormApp />
+        <div style={{ display: "flex" , justifyContent:"center",alignItems:"center",backgroundColor:"lightgray"}}>
+            <div style={{width:"100%", maxWidth: 400, margin: 40, padding: 32 }}>
+                <h1 style={{ textAlign: 'center' }}>問い合わせフォーム</h1>
+                <ContactForm
+                    formState={formState}
+                    onChange={handleChange}
+                    onSubmit={handleSubmit}
+                />
+            </div>
         </div>
     );
 }

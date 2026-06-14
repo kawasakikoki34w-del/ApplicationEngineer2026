@@ -11,14 +11,19 @@ type Add<A extends number, B extends number>
 = [... BuildTuple<A> , ... BuildTuple<B> ]["length"]; 
 
 
+
 type MakeRange<
   Start extends number,
   Count extends number,
-  Acc extends number[] = [],
+  Acc extends number[] = [Start],
 > = Acc["length"] extends Count 
-? Acc : BuildTuple<Count , [...Acc ,Add<Start,Add<Acc["length"] , 1>> ]> ;
+? Acc
+:MakeRange<
+  Start,Count,[...Acc , Add<Start,Acc["length"]>]
+  >;
 
-type FirstFive = MakeRange<0, 5>;
+
+type FirstFive = MakeRange<4, 5>;
 
 
 

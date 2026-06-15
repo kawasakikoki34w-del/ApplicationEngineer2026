@@ -1,5 +1,5 @@
 import axios from "axios";
-interface Repository {
+export interface Repository {
     name: string;
     description: string;
     language: string;
